@@ -18,6 +18,7 @@ final class ArticleListLoaded extends ArticleListState {
     required this.page,
     required this.hasMore,
     this.isLoadingMore = false,
+    this.fromCache = false,
     this.loadMoreError,
   });
 
@@ -25,6 +26,7 @@ final class ArticleListLoaded extends ArticleListState {
   final int page;
   final bool hasMore;
   final bool isLoadingMore;
+  final bool fromCache;
   final LoadException? loadMoreError;
 
   ArticleListLoaded copyWith({
@@ -41,6 +43,7 @@ final class ArticleListLoaded extends ArticleListState {
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       loadMoreError: loadMoreError,
+      fromCache: fromCache,
     );
   }
 }

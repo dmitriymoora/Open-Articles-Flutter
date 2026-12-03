@@ -4,7 +4,17 @@ import 'package:open_articles_flutter/common/settings/settings_cubit.dart';
 import 'package:open_articles_flutter/l10n/app_localizations.dart';
 
 class AppScaffold extends StatelessWidget {
-  const AppScaffold({super.key, required this.body});
+  const AppScaffold({
+    super.key,
+    required this.body,
+    this.maxWidth = maxContentWidth,
+    this.leading,
+    this.navigation,
+  });
+
+  final double maxWidth;
+  final Widget? leading;
+  final Widget? navigation;
 
   final Widget body;
 
@@ -17,6 +27,8 @@ class AppScaffold extends StatelessWidget {
     final settings = context.read<SettingsCubit>();
     return Scaffold(
       appBar: AppBar(
+        leading: leading,
+        automaticallyImplyLeading: false,
         title: Text(l10n.appTitle),
         actions: [
           TextButton(
@@ -34,9 +46,10 @@ class AppScaffold extends StatelessWidget {
           const SizedBox(width: 8),
         ],
       ),
+      bottomNavigationBar: navigation,
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: maxContentWidth),
+          constraints: BoxConstraints(maxWidth: maxWidth),
           child: body,
         ),
       ),

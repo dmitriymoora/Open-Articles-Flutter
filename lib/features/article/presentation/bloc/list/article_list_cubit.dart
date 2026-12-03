@@ -67,6 +67,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
           items: page.items,
           page: 1,
           hasMore: page.hasMore,
+          fromCache: page.fromCache,
         ),
       );
     } on LoadException catch (error) {

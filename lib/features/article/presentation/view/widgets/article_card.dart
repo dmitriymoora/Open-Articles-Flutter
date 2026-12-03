@@ -18,7 +18,15 @@ class ArticleCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.push(AppRoutes.detail(article.id)),
+        onTap: () {
+          final uri = GoRouterState.of(context).uri;
+          context.go(
+            AppRoutes.detail(
+              article.id,
+              inFavorites: AppRoutes.isFavorites(uri),
+            ),
+          );
+        },
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(

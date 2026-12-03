@@ -1,4 +1,22 @@
 {
+  "catalog": "Catalog",
+  "favorites": "Favorites",
+  "selectArticle": "Select an article from the list",
+  "cachedArticles": "Showing saved articles",
+  "noFavorites": "No favorite articles yet",
+  "exportFavorites": "Export favorites",
+  "exportSuccess": "File ready: {destination}",
+  "exportFailure": "Could not export favorites",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "favoriteSaveFailure": "Could not save favorites",
+  "@exportSuccess": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
   "@@locale": "en",
   "appTitle": "Open Articles",
   "actionToggleTheme": "Toggle theme",
