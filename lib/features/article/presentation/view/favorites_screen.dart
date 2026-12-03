@@ -49,7 +49,8 @@ class FavoritesScreen extends StatelessWidget {
     } catch (_) {
       message = l10n.exportFailure;
     }
-    if (context.mounted)
+    if (context.mounted) {
       messenger.showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 }
