@@ -1,4 +1,22 @@
 {
+  "catalog": "Каталог",
+  "favorites": "Избранное",
+  "selectArticle": "Выберите статью из списка",
+  "cachedArticles": "Показаны сохранённые данные",
+  "noFavorites": "В избранном пока нет статей",
+  "exportFavorites": "Экспортировать избранное",
+  "exportSuccess": "Файл готов: {destination}",
+  "exportFailure": "Не удалось экспортировать избранное",
+  "addFavorite": "Добавить в избранное",
+  "removeFavorite": "Удалить из избранного",
+  "favoriteSaveFailure": "Не удалось сохранить избранное",
+  "@exportSuccess": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
   "@@locale": "ru",
   "appTitle": "Открытые статьи",
   "actionToggleTheme": "Сменить тему",

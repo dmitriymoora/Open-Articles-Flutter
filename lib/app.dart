@@ -12,14 +12,29 @@ import 'package:open_articles_flutter/features/article/domain/i_article_reposito
 import 'package:open_articles_flutter/features/article/presentation/bloc/list/article_list_cubit.dart';
 import 'package:open_articles_flutter/l10n/app_localizations.dart';
 
+import 'common/settings/settings_store.dart';
+import 'features/article/data/data_sources/local_article_data_source.dart';
+import 'features/article/domain/article_model.dart';
+import 'features/article/presentation/bloc/favorites_cubit.dart';
+
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({
+    super.key,
+    required this.settings,
+    required this.local,
+    required this.favorites,
+  });
+
+  final SettingsStore settings;
+  final LocalArticleDataSource local;
+  final List<ArticleModel> favorites;
 
   @override
   Widget build(BuildContext context) {
     return RepositoryProvider<IArticleRepository>(
       create: (_) => ArticleRepository(
         NetworkArticleDataSource(ArticleApi(DioClient.create())),
+        local,
       ),
       child: MultiBlocProvider(
         providers: [
@@ -27,7 +42,8 @@ class App extends StatelessWidget {
             create: (context) =>
                 ArticleListCubit(context.read<IArticleRepository>())..load(),
           ),
-          BlocProvider(create: (_) => SettingsCubit()),
+          BlocProvider(create: (_) => SettingsCubit(settings)),
+          BlocProvider(create: (_) => FavoritesCubit(local, favorites)),
         ],
         child: BlocBuilder<SettingsCubit, SettingsState>(
           builder: (context, settings) => MaterialApp.router(

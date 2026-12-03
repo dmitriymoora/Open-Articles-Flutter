@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:open_articles_flutter/common/widgets/app_scaffold.dart';
+
+import '../bloc/favorites_cubit.dart';
+
 import 'package:open_articles_flutter/common/widgets/load_error_view.dart';
 import 'package:open_articles_flutter/features/article/domain/article_model.dart';
 import 'package:open_articles_flutter/features/article/domain/i_article_repository.dart';
@@ -24,27 +26,25 @@ class ArticleDetailScreen extends StatelessWidget {
       create: (context) =>
           ArticleDetailBloc(context.read<IArticleRepository>())
             ..add(ArticleDetailOpened(id)),
-      child: AppScaffold(
-        body: BlocBuilder<ArticleDetailBloc, ArticleDetailState>(
-          builder: (context, state) => switch (state) {
-            ArticleDetailLoading() => const Center(
-              child: CircularProgressIndicator(),
-            ),
-            ArticleDetailNotFound() => Center(
-              child: Text(AppLocalizations.of(context).articleNotFound),
-            ),
-            ArticleDetailFailure(:final id, :final error) => Center(
-              child: LoadErrorView(
-                error: error,
-                onRetry: () => context.read<ArticleDetailBloc>().add(
-                  ArticleDetailRetried(id),
-                ),
+      child: BlocBuilder<ArticleDetailBloc, ArticleDetailState>(
+        builder: (context, state) => switch (state) {
+          ArticleDetailLoading() => const Center(
+            child: CircularProgressIndicator(),
+          ),
+          ArticleDetailNotFound() => Center(
+            child: Text(AppLocalizations.of(context).articleNotFound),
+          ),
+          ArticleDetailFailure(:final id, :final error) => Center(
+            child: LoadErrorView(
+              error: error,
+              onRetry: () => context.read<ArticleDetailBloc>().add(
+                ArticleDetailRetried(id),
               ),
             ),
-            ArticleDetailLoaded(:final article, :final related) =>
-              _ArticleContent(article: article, related: related),
-          },
-        ),
+          ),
+          ArticleDetailLoaded(:final article, :final related) =>
+            _ArticleContent(article: article, related: related),
+        },
       ),
     );
   }
@@ -67,7 +67,39 @@ class _ArticleContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
         children: [
-          Text(article.title, style: theme.textTheme.headlineSmall),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  article.title,
+                  style: theme.textTheme.headlineSmall,
+                ),
+              ),
+              BlocBuilder<FavoritesCubit, List<ArticleModel>>(
+                builder: (context, favorites) {
+                  final starred = favorites.any(
+                    (item) => item.id == article.id,
+                  );
+                  return IconButton(
+                    tooltip: starred ? l10n.removeFavorite : l10n.addFavorite,
+                    icon: Icon(starred ? Icons.star : Icons.star_outline),
+                    onPressed: () async {
+                      try {
+                        await context.read<FavoritesCubit>().toggle(article);
+                      } catch (_) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.favoriteSaveFailure)),
+                          );
+                        }
+                      }
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
           Text(
             article.authors.isEmpty
                 ? l10n.noAuthors
