@@ -14,10 +14,16 @@ class NetworkArticleDataSource implements IArticleDataSource {
   @override
   Future<SearchPageDto> searchArticles({
     required String query,
+    ArticleSearchField field = ArticleSearchField.text,
     required int page,
     required int pageSize,
   }) => _guard(
-    () => _api.searchArticles(query: query, page: page, pageSize: pageSize),
+    () => _api.searchArticles(
+      query: query,
+      field: field,
+      page: page,
+      pageSize: pageSize,
+    ),
   );
 
   @override

@@ -14,14 +14,10 @@ class ArticleRepository implements IArticleRepository {
 
   static const int _maxResults = 1000;
 
-  static const String _defaultQuery =
-      'bibjson.subject.term:"Electronic computers. Computer science"';
-
   @override
   Future<ArticlePage> getArticles({String query = '', int page = 1}) async {
-    final text = _clean(query);
     final dto = await _dataSource.searchArticles(
-      query: text.isEmpty ? _defaultQuery : text,
+      query: query,
       page: page,
       pageSize: _pageSize,
     );
@@ -40,15 +36,18 @@ class ArticleRepository implements IArticleRepository {
 
   @override
   Future<List<ArticleModel>> getRelated(ArticleModel article) async {
-    final queries = [
-      if (article.issn != null) 'issn:"${article.issn}"',
-      if (article.keywords.isNotEmpty)
-        'bibjson.keywords:"${_clean(article.keywords.first)}"',
-    ];
     final pages = await Future.wait([
-      for (final query in queries)
+      if (article.issn case final issn?)
         _dataSource.searchArticles(
-          query: query,
+          query: issn,
+          field: ArticleSearchField.issn,
+          page: 1,
+          pageSize: _relatedLimit + 1,
+        ),
+      if (article.keywords.isNotEmpty)
+        _dataSource.searchArticles(
+          query: article.keywords.first,
+          field: ArticleSearchField.keyword,
           page: 1,
           pageSize: _relatedLimit + 1,
         ),
@@ -62,12 +61,5 @@ class ArticleRepository implements IArticleRepository {
       }
     }
     return related.take(_relatedLimit).toList();
-  }
-
-  String _clean(String text) {
-    return text
-        .replaceAll(RegExp(r'[^\p{L}\p{N}\s]', unicode: true), ' ')
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
   }
 }

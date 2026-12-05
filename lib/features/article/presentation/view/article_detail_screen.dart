@@ -106,7 +106,7 @@ class _ArticleContent extends StatelessWidget {
             ),
           ],
           if (related.isNotEmpty) ...[
-            SectionTitle(l10n.sectionMoreFromJournal),
+            SectionTitle(l10n.sectionRelatedArticles),
             for (final other in related) ArticleCard(article: other),
           ],
         ],
