@@ -17,17 +17,21 @@ import 'features/article/data/data_sources/local_article_data_source.dart';
 import 'features/article/domain/article_model.dart';
 import 'features/article/presentation/bloc/favorites_cubit.dart';
 
+import 'features/article/domain/i_favorites_repository.dart';
+
 class App extends StatelessWidget {
   const App({
     super.key,
     required this.settings,
     required this.local,
     required this.favorites,
+    required this.favoritesRepository,
   });
 
   final SettingsStore settings;
   final LocalArticleDataSource local;
   final List<ArticleModel> favorites;
+  final IFavoritesRepository favoritesRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +47,9 @@ class App extends StatelessWidget {
                 ArticleListCubit(context.read<IArticleRepository>())..load(),
           ),
           BlocProvider(create: (_) => SettingsCubit(settings)),
-          BlocProvider(create: (_) => FavoritesCubit(local, favorites)),
+          BlocProvider(
+            create: (_) => FavoritesCubit(favoritesRepository, favorites),
+          ),
         ],
         child: BlocBuilder<SettingsCubit, SettingsState>(
           builder: (context, settings) => MaterialApp.router(

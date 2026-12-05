@@ -2,7 +2,9 @@ import 'dart:js_interop';
 
 import 'package:web/web.dart' as web;
 
-Future<String> exportFile(String name, String contents) async {
+import '../../features/article/domain/export_result.dart';
+
+Future<ExportResult> exportFile(String name, String contents) async {
   final blob = web.Blob(
     [contents.toJS].toJS,
     web.BlobPropertyBag(type: 'application/json;charset=utf-8'),
@@ -19,5 +21,5 @@ Future<String> exportFile(String name, String contents) async {
   } finally {
     web.URL.revokeObjectURL(url);
   }
-  return name;
+  return ExportDownloaded(name);
 }

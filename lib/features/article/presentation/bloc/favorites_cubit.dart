@@ -1,14 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../common/export/export_file.dart';
-import '../../data/data_sources/local_article_data_source.dart';
+import '../../domain/export_result.dart';
+import '../../domain/i_favorites_repository.dart';
 import '../../domain/article_model.dart';
 
 class FavoritesCubit extends Cubit<List<ArticleModel>> {
-  FavoritesCubit(this._local, List<ArticleModel> initial)
+  FavoritesCubit(this._repository, List<ArticleModel> initial)
     : super(List.unmodifiable(initial));
 
-  final LocalArticleDataSource _local;
+  final IFavoritesRepository _repository;
   Future<void> _pending = Future.value();
 
   Future<void> toggle(ArticleModel article) {
@@ -16,7 +16,7 @@ class FavoritesCubit extends Cubit<List<ArticleModel>> {
       final next = state.any((item) => item.id == article.id)
           ? state.where((item) => item.id != article.id).toList()
           : [...state, article];
-      await _local.saveFavorites(next);
+      await _repository.saveFavorites(next);
       if (!isClosed) emit(List.unmodifiable(next));
     });
     _pending = operation.then<void>(
@@ -26,6 +26,8 @@ class FavoritesCubit extends Cubit<List<ArticleModel>> {
     return operation;
   }
 
-  Future<String> export() =>
-      exportFile('open-articles-favorites.json', encodeArticles(state));
+  Future<ExportResult> export() async {
+    await _pending;
+    return _repository.exportFavorites(state);
+  }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:open_articles_flutter/l10n/app_localizations.dart';
 
 import '../../domain/article_model.dart';
+import '../../domain/export_result.dart';
 import '../bloc/favorites_cubit.dart';
 import 'widgets/article_card.dart';
 
@@ -42,13 +43,13 @@ class FavoritesScreen extends StatelessWidget {
   Future<void> _export(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    String message;
-    try {
-      final destination = await context.read<FavoritesCubit>().export();
-      message = l10n.exportSuccess(destination);
-    } catch (_) {
-      message = l10n.exportFailure;
-    }
+    final result = await context.read<FavoritesCubit>().export();
+    final message = switch (result) {
+      ExportDownloaded(:final name) => l10n.exportDownloaded(name),
+      ExportSaved(:final path) => l10n.exportSaved(path),
+      ExportUnsupported() => l10n.exportUnsupported,
+      ExportFailed() => l10n.exportFailure,
+    };
     if (context.mounted) {
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }

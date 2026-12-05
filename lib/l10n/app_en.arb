@@ -5,18 +5,10 @@
   "cachedArticles": "Showing saved articles",
   "noFavorites": "No favorite articles yet",
   "exportFavorites": "Export favorites",
-  "exportSuccess": "File ready: {destination}",
   "exportFailure": "Could not export favorites",
   "addFavorite": "Add to favorites",
   "removeFavorite": "Remove from favorites",
   "favoriteSaveFailure": "Could not save favorites",
-  "@exportSuccess": {
-    "placeholders": {
-      "destination": {
-        "type": "String"
-      }
-    }
-  },
   "@@locale": "en",
   "appTitle": "Open Articles",
   "actionToggleTheme": "Toggle theme",
@@ -60,5 +52,22 @@
       }
     }
   },
-  "errorBadResponse": "The server sent an unexpected response"
+  "errorBadResponse": "The server sent an unexpected response",
+  "exportDownloaded": "Download started: {destination}",
+  "@exportDownloaded": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSaved": "File saved: {destination}",
+  "@exportSaved": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "exportUnsupported": "Export is unavailable on this platform"
 }
